@@ -161,7 +161,7 @@ qgist events
 
 ## Free API key
 
-[quantgist.com/signup](https://quantgist.com/signup) — 50 calls/day, 30-day history. No credit card.
+[quantgist.com/signup](https://quantgist.com/signup) — 100 calls/day, 365-day history. No credit card.
 
 ---
 
