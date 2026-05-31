@@ -136,7 +136,7 @@ qgist status
 # │ Connection    ✓ Connected                        │
 # │ API Key       qg_live_abc***** (active)          │
 # │ Plan          free                               │
-# │ Rate limit    47 / 50 remaining today            │
+# │ Rate limit    47 / 100 remaining today           │
 # ╰─────────────────────────────────────────────────╯
 ```
 
