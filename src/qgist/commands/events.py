@@ -53,8 +53,8 @@ def events_cmd(
         color = impact_colors.get(event.impact, "")
         table.add_row(
             event.release_time.strftime("%H:%M"),
-            f"{color}{event.impact.upper()}[/]",
-            event.country.upper(),
+            f"{color}{(event.impact or '').upper()}[/]",
+            (event.country or "").upper(),
             event.title,
             str(event.forecast) if event.forecast is not None else "—",
             str(event.previous) if event.previous is not None else "—",

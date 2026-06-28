@@ -1,8 +1,14 @@
 # Changelog
 
-## v0.1.0 — 2026-05-03
+## v0.1.0 — 2026-06-28
 
-Initial release.
+First PyPI release as **`qgist-cli`** (provides the `qgist` command).
+
+### Notes
+- Requires `quantgist>=0.7.1` (the SDK release that matches the current API: optional
+  country/currency, string-valued forecast/previous/actual, header-based rate limit).
+- `events` tolerates events with no country; `export` caps at the API's 100/page limit and
+  exports the `symbols` column. Get a free key at https://quantgist.com.
 
 ### Added
 - `qgist events [today|week]` — Rich table of upcoming events with impact color coding

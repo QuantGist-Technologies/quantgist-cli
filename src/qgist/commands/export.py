@@ -26,11 +26,11 @@ def export_cmd(
     """Export historical event data to CSV or JSON."""
     client = get_client()
 
-    # fetch with generous limit — pagination not yet implemented in v0.1
+    # The API caps per_page at 100; pagination is not yet implemented in v0.1.
     response = client.get_events(
         from_date=from_date or "2020-01-01",
         to_date=to_date or str(date.today()),
-        limit=500,
+        limit=100,
     )
 
     # filter by keyword in title
@@ -38,7 +38,7 @@ def export_cmd(
     filtered = [e for e in response.data if keyword in e.title.lower()]
 
     if not filtered:
-        console.print(f"[yellow]No events found matching '{event_name}'[/]", file=sys.stderr)
+        Console(stderr=True).print(f"[yellow]No events found matching '{event_name}'[/]")
         raise typer.Exit(1)
 
     out = sys.stdout if not output else open(output, "w", newline="")
@@ -49,15 +49,19 @@ def export_cmd(
             if output:
                 console.print(f"[green]✓[/] Exported {len(filtered)} events to {output}")
         else:
-            writer = csv.DictWriter(out, fieldnames=[
-                "id", "release_time", "title", "country", "currency",
-                "impact", "forecast", "previous", "actual", "surprise_score",
-                "affected_symbols", "source",
-            ])
+            writer = csv.DictWriter(
+                out,
+                fieldnames=[
+                    "id", "release_time", "title", "country", "currency",
+                    "impact", "forecast", "previous", "actual", "surprise_score",
+                    "symbols", "event_type", "source",
+                ],
+                extrasaction="ignore",  # model has more fields than we export
+            )
             writer.writeheader()
             for e in filtered:
                 row = e.model_dump()
-                row["affected_symbols"] = ",".join(row["affected_symbols"])
+                row["symbols"] = ",".join(row.get("symbols") or [])
                 writer.writerow(row)
             if output:
                 console.print(f"[green]✓[/] Exported {len(filtered)} events to {output}")

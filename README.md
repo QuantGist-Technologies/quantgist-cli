@@ -1,19 +1,21 @@
 # qgist
 
-[![PyPI](https://img.shields.io/pypi/v/qgist)](https://pypi.org/project/qgist)
-[![Python](https://img.shields.io/pypi/pyversions/qgist)](https://pypi.org/project/qgist)
+[![PyPI](https://img.shields.io/pypi/v/qgist-cli)](https://pypi.org/project/qgist-cli)
+[![Python](https://img.shields.io/pypi/pyversions/qgist-cli)](https://pypi.org/project/qgist-cli)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 Command-line interface for the [QuantGist](https://quantgist.com) macro event API. Check upcoming economic events, export historical data, and configure your key — all from the terminal.
+
+The PyPI package is **`qgist-cli`**; it installs the **`qgist`** command.
 
 ---
 
 ## Install
 
 ```bash
-pip install qgist
+pip install qgist-cli
 # or (recommended — installs as an isolated tool)
-uv tool install qgist
+uv tool install qgist-cli
 ```
 
 ---

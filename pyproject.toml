@@ -3,16 +3,16 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "qgist"
+name = "qgist-cli"
 version = "0.1.0"
 description = "CLI for the QuantGist macro event API — qgist events today"
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "QuantGist", email = "dev@quantgist.com" }]
 requires-python = ">=3.10"
-keywords = ["quantgist", "trading", "macro", "cli", "economic-calendar"]
+keywords = ["quantgist", "trading", "macro", "cli", "economic-calendar", "earnings"]
 dependencies = [
-    "quantgist>=0.4.0",
+    "quantgist>=0.7.1",
     "typer>=0.12.0",
     "rich>=13.0.0",
     "tomli-w>=1.0.0",
@@ -23,7 +23,8 @@ qgist = "qgist.cli:main"
 
 [project.urls]
 Homepage = "https://quantgist.com"
-Repository = "https://github.com/quantgist/quantgist-cli"
+Repository = "https://github.com/QuantGist-Technologies/quantgist-cli"
+Documentation = "https://quantgist.com/docs"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/qgist"]
